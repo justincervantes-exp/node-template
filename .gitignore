@@ -33,3 +33,18 @@ Thumbs.db
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
+
+# Claude skills (skills taken from claude-standards)
+.claude/skills/claude-skill-change-request/SKILL.md
+.claude/skills/generate-agx-backend-issue/SKILL.md
+.claude/skills/generate-jira-card/SKILL.md
+.claude/skills/qa-api-generate-collection/SKILL.md
+.claude/skills/qa-create-scenarios/SKILL.md
+.claude/skills/qa-generate-tests/SKILL.md
+.claude/skills/qa-git-helper/SKILL.md
+.claude/skills/qa-jira-test-review/SKILL.md
+.claude/skills/qa-pull-request-review/SKILL.md
+.claude/skills/qa-refinement-review/SKILL.md
+.claude/skills/qa-test-strategy/SKILL.md
+.claude/skills/setup-issue-skill/SKILL.md
+.claude/skills/tdd/SKILL.md
