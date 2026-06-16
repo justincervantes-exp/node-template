@@ -34,6 +34,9 @@ Thumbs.db
 !.vscode/settings.json
 !.vscode/extensions.json
 
+# Claude personal/local settings
+.claude/settings.local.json
+
 # Claude skills (skills taken from claude-standards)
 .claude/skills/claude-skill-change-request/SKILL.md
 .claude/skills/generate-agx-backend-issue/SKILL.md
