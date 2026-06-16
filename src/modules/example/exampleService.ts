@@ -1,11 +1,11 @@
-import { CustomError, ErrorCode } from "../../common/errors";
-import { ILogger } from "../../common/logger";
-import { IPostgresClient } from "../../lib/db/postgres";
+import { CustomError, ErrorCode } from "../../common/errors.js";
+import { ILogger } from "../../common/logger.js";
+import { IPostgresClient } from "../../lib/db/postgres.js";
 import {
   ICreateExampleInput,
   IExampleItem,
   IExampleService,
-} from "./interfaces/IExampleService";
+} from "./interfaces/IExampleService.js";
 
 /** Canned data so the slice works end-to-end without a live database. */
 const CANNED_ITEMS: IExampleItem[] = [

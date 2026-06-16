@@ -1,5 +1,5 @@
 import { Pool, PoolConfig, QueryResultRow } from "pg";
-import { IConfig } from "../../common/config";
+import { IConfig } from "../../common/config.js";
 
 /** Thin Postgres seam. Lazily constructs a single pool; never connects until queried. */
 export interface IPostgresClient {

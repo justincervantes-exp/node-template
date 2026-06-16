@@ -1,4 +1,4 @@
-import { buildContainer } from "./container";
+import { buildContainer } from "./container.js";
 
 /** Bounded time to drain in-flight work before forcing exit. */
 const SHUTDOWN_TIMEOUT_MS = 10_000;

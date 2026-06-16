@@ -1,9 +1,9 @@
 import { RequestHandler } from "express";
 import jwt, { JwtHeader, JwtPayload, SigningKeyCallback } from "jsonwebtoken";
 import { JwksClient } from "jwks-rsa";
-import { asyncHandler } from "./asyncHandler";
-import { IConfig } from "./config";
-import { CustomError, ErrorCode } from "./errors";
+import { asyncHandler } from "./asyncHandler.js";
+import { IConfig } from "./config.js";
+import { CustomError, ErrorCode } from "./errors.js";
 
 /** Verified identity attached to the request by the auth middleware. */
 export interface AuthContext {

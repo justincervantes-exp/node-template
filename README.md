@@ -11,13 +11,13 @@ will eventually replace a Python service and grow to use the
 
 ## Stack
 
-- **TypeScript** (strict), **CommonJS**, target `es2017`
+- **TypeScript** (strict), native **ESM** (`"type": "module"`, NodeNext), target `es2022`
 - **Express 4** HTTP framework
 - **zod** for runtime validation (config + request bodies)
 - **winston** + **datadog-winston** logging
 - **pg** for Postgres, **jsonwebtoken** + **jwks-rsa** for auth
 - **ai** (Vercel AI SDK) and **@langchain/langgraph** — wired as seams only
-- Build with `tsc` → `dist/`; dev runs via `tsx watch`
+- **Vitest** for tests; build with `tsc` → `dist/`; dev runs via `tsx watch`
 
 ## Getting started
 
@@ -38,8 +38,9 @@ npm run dev              # boots with tsx watch; Ctrl-C shuts down gracefully
 | `npm run build`         | Compile to `dist/`                         |
 | `npm start`             | Run the compiled server (`dist/server.js`) |
 | `npm run typecheck`     | `tsc --noEmit`                             |
-| `npm test`              | Run Jest                                   |
-| `npm run test:coverage` | Run Jest with coverage (90% threshold)     |
+| `npm test`              | Run Vitest (single pass)                   |
+| `npm run test:watch`    | Run Vitest in watch mode                   |
+| `npm run test:coverage` | Run Vitest with coverage (90% threshold)   |
 | `npm run lint`          | ESLint (flat config)                       |
 | `npm run format`        | Prettier write                             |
 
@@ -130,11 +131,12 @@ anything yet.
 - `@exprealtytech/claude-standards` is declared as an **optional** dependency
   (org-wide compliance/coding standards). Install failures (e.g. no SSH access)
   are non-fatal by design.
-- `ts-node` is a dev dependency: it is required by Jest to load the mandated
-  `jest.config.ts`.
-- `jose` (pulled in transitively by `jwks-rsa`) is ESM-only; it is mapped to a
-  stub under Jest only (`tests/stubs/jose.stub.js`) since tests don't exercise
-  JWKS verification. Runtime/build are unaffected.
+- The project is native **ESM** (`"type": "module"`). All relative imports use
+  explicit `.js` extensions (NodeNext resolution), and `vitest.config.ts` /
+  `eslint.config.js` are loaded as ES modules.
+- Vitest runs ESM natively, so `jose` (the ESM-only package pulled in
+  transitively by `jwks-rsa`) needs no stub — the old Jest workaround and
+  `ts-node` dev dependency are gone.
 - `test:coverage` enforces a 90% threshold (CLAUDE.md mandate). As a skeleton,
   current coverage is below that — `npm test` (no coverage) is the gate that
   passes today.

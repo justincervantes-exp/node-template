@@ -13,15 +13,18 @@ npm run dev          # tsx watch (hot reload); Ctrl-C shuts down gracefully
 npm run build        # tsc → dist/
 npm start            # run compiled dist/server.js
 npm run typecheck    # tsc --noEmit
-npm test             # Jest — this is the gate that passes today
-npm run test:coverage # Jest + 90% threshold (currently below it; see below)
+npm test             # Vitest (single pass) — this is the gate that passes today
+npm run test:watch   # Vitest watch mode
+npm run test:coverage # Vitest + 90% threshold (currently below it; see below)
 npm run lint         # ESLint (flat config, eslint.config.js)
 npm run format       # Prettier write
 ```
 
-Run a single test file: `npx jest tests/example.test.ts`. Filter by name: `npx jest -t "rejects invalid input"`.
+Run a single test file: `npx vitest run tests/example.test.ts`. Filter by name: `npx vitest run -t "rejects invalid input"`.
 
 Node 22+ is required (`nvm use` reads `.nvmrc`).
+
+This project is native **ESM** (`"type": "module"`, NodeNext). All relative imports must include explicit `.js` extensions (e.g. `import { x } from "./foo.js"`) even though the source is `.ts` — TypeScript resolves them to the sibling `.ts`/compiled `.js`.
 
 ## Architecture
 
@@ -69,7 +72,7 @@ Copy `example/` (full vertical slice: auth-protected, zod-validated) when adding
 
 ## Testing
 
-Jest + ts-jest + supertest, driving the real `buildApp` graph. `tests/setup.ts` sets every required config var to safe values so `buildContainer()` boots with no DB/network (the pg pool is lazy). `jose` (pulled in by `jwks-rsa`, ESM-only) is mapped to `tests/stubs/jose.stub.js` **under Jest only** — runtime and build are unaffected. Coverage excludes `server.ts` and `lib/**` (boot/seam files). The 90% threshold is mandated but only enforced under `test:coverage`; as a skeleton it does not yet pass, so `npm test` is the working gate.
+Vitest (`vitest.config.ts`, `globals: true`) + supertest, driving the real `buildApp` graph. `tests/setup.ts` sets every required config var to safe values so `buildContainer()` boots with no DB/network (the pg pool is lazy). Vitest runs ESM natively, so `jose` (ESM-only, via `jwks-rsa`) needs no stub — the old Jest workaround is gone. Coverage (v8 provider) excludes `server.ts` and `lib/**` (boot/seam files). The 90% threshold is mandated but only enforced under `test:coverage`; as a skeleton it does not yet pass, so `npm test` is the working gate.
 
 ## Org standards (compliance)
 

@@ -1,5 +1,5 @@
 import type { LanguageModel } from "ai";
-import { IConfig } from "../../common/config";
+import { IConfig } from "../../common/config.js";
 
 /**
  * Vercel AI SDK provider seam. Exposes the model(s) the app will use for

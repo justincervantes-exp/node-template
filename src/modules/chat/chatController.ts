@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { z } from "zod";
-import { CustomError, ErrorCode } from "../../common/errors";
+import { CustomError, ErrorCode } from "../../common/errors.js";
 
 /** Request schema for the chat stream endpoint. */
 const chatRequestSchema = z.object({
@@ -60,7 +60,7 @@ export class ChatController {
     //   }
     //
     //   // (b) LangGraph
-    //   import { exampleGraph } from "../../lib/graph/exampleGraph";
+    //   import { exampleGraph } from "../../lib/graph/exampleGraph.js";
     //   const stream = await exampleGraph.stream({ input: lastMessage.content });
     //   for await (const step of stream) { res.write(`data: ${JSON.stringify(step)}\n\n`); }
     for await (const token of stubTokenStream(lastMessage.content)) {

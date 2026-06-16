@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { HealthController } from "./healthController";
+import { HealthController } from "./healthController.js";
 
 /** Feature-module factory: GET /health (UNAUTHENTICATED). Mounted at /health. */
 export function createHealthModule(): Router {

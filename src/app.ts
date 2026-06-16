@@ -1,11 +1,11 @@
 import express, { Application, RequestHandler } from "express";
-import { createErrorMiddleware } from "./common/errorMiddleware";
-import { ILogger } from "./common/logger";
-import { generateErrorResponse } from "./common/response";
-import { createChatModule } from "./modules/chat/chatRoute";
-import { createExampleModule } from "./modules/example/exampleRoute";
-import { IExampleService } from "./modules/example/interfaces/IExampleService";
-import { createHealthModule } from "./modules/health/healthRoute";
+import { createErrorMiddleware } from "./common/errorMiddleware.js";
+import { ILogger } from "./common/logger.js";
+import { generateErrorResponse } from "./common/response.js";
+import { createChatModule } from "./modules/chat/chatRoute.js";
+import { createExampleModule } from "./modules/example/exampleRoute.js";
+import { IExampleService } from "./modules/example/interfaces/IExampleService.js";
+import { createHealthModule } from "./modules/health/healthRoute.js";
 
 /** Everything buildApp needs, supplied by the composition root. */
 export interface IAppDependencies {

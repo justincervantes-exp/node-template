@@ -1,7 +1,7 @@
-const js = require("@eslint/js");
-const tseslint = require("typescript-eslint");
+import js from "@eslint/js";
+import tseslint from "typescript-eslint";
 
-module.exports = tseslint.config(
+export default tseslint.config(
   {
     ignores: ["dist/**", "coverage/**", "node_modules/**"],
   },
@@ -17,11 +17,5 @@ module.exports = tseslint.config(
         { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
       ],
     },
-  },
-  {
-    // Plain .js files (this flat config + test stubs) are CommonJS.
-    files: ["**/*.js"],
-    languageOptions: { sourceType: "commonjs" },
-    rules: { "@typescript-eslint/no-require-imports": "off" },
   },
 );

@@ -1,7 +1,7 @@
 import { ErrorRequestHandler } from "express";
-import { CustomError } from "./errors";
-import { ILogger } from "./logger";
-import { generateErrorResponse } from "./response";
+import { CustomError } from "./errors.js";
+import { ILogger } from "./logger.js";
+import { generateErrorResponse } from "./response.js";
 
 /**
  * Terminal Express error handler. Registered LAST in app.ts. Translates thrown

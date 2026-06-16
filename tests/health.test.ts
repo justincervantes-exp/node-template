@@ -1,5 +1,5 @@
 import request from "supertest";
-import { buildContainer } from "../src/container";
+import { buildContainer } from "../src/container.js";
 
 describe("GET /health", () => {
   const { app } = buildContainer();

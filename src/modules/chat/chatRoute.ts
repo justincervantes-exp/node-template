@@ -1,6 +1,6 @@
 import { RequestHandler, Router } from "express";
-import { asyncHandler } from "../../common/asyncHandler";
-import { ChatController } from "./chatController";
+import { asyncHandler } from "../../common/asyncHandler.js";
+import { ChatController } from "./chatController.js";
 
 /**
  * Feature-module factory. Returns an auth-protected Router exposing the SSE

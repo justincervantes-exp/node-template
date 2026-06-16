@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
 import { z } from "zod";
-import { CustomError, ErrorCode } from "../../common/errors";
-import { generateSuccessResponse } from "../../common/response";
-import { IExampleService } from "./interfaces/IExampleService";
+import { CustomError, ErrorCode } from "../../common/errors.js";
+import { generateSuccessResponse } from "../../common/response.js";
+import { IExampleService } from "./interfaces/IExampleService.js";
 
 /** Request schema for creating an example. */
 const createExampleSchema = z.object({

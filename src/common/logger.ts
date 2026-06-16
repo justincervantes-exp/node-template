@@ -1,6 +1,6 @@
 import winston from "winston";
 import DatadogWinston from "datadog-winston";
-import { IConfig } from "./config";
+import { IConfig } from "./config.js";
 
 /** Structured payload accepted by every log call. */
 export interface ILogPayload {

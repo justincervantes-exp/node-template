@@ -1,11 +1,11 @@
 import { Application, RequestHandler } from "express";
-import { buildApp, IAppDependencies } from "./app";
-import { createAuthMiddleware } from "./common/authMiddleware";
-import { IConfig, loadConfig } from "./common/config";
-import { createLogger, ILogger } from "./common/logger";
-import { createAiProvider, IAiProvider } from "./lib/ai/provider";
-import { createPostgresClient, IPostgresClient } from "./lib/db/postgres";
-import { ExampleService } from "./modules/example/exampleService";
+import { buildApp, IAppDependencies } from "./app.js";
+import { createAuthMiddleware } from "./common/authMiddleware.js";
+import { IConfig, loadConfig } from "./common/config.js";
+import { createLogger, ILogger } from "./common/logger.js";
+import { createAiProvider, IAiProvider } from "./lib/ai/provider.js";
+import { createPostgresClient, IPostgresClient } from "./lib/db/postgres.js";
+import { ExampleService } from "./modules/example/exampleService.js";
 
 /** Fully wired application graph returned by the composition root. */
 export interface IContainer {

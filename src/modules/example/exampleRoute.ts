@@ -1,7 +1,7 @@
 import { RequestHandler, Router } from "express";
-import { asyncHandler } from "../../common/asyncHandler";
-import { ExampleController } from "./exampleController";
-import { IExampleService } from "./interfaces/IExampleService";
+import { asyncHandler } from "../../common/asyncHandler.js";
+import { ExampleController } from "./exampleController.js";
+import { IExampleService } from "./interfaces/IExampleService.js";
 
 /**
  * Feature-module factory. Returns an auth-protected Router. Mounted at

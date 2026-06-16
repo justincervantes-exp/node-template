@@ -1,5 +1,5 @@
 import request from "supertest";
-import { buildContainer } from "../src/container";
+import { buildContainer } from "../src/container.js";
 
 const { app } = buildContainer();
 const INTERNAL_TOKEN = "test-internal-token";

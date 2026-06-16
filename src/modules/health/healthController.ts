@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { generateSuccessResponse } from "../../common/response";
+import { generateSuccessResponse } from "../../common/response.js";
 
 /** Liveness probe. No dependencies, no auth. */
 export class HealthController {
